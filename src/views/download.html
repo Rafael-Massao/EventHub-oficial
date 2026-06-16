@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub Solutions - Dashboard</title>
+    <link rel="stylesheet" href="downloadstyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="dashboard-container">
+        <div class="upload-card">
+            <div class="card-header">
+                <div class="icon-bubble">📸</div>
+                <h2>Upload de Banner</h2>
+                <p>Selecione e envie a imagem promocional oficial do seu evento para o banco de dados.</p>
+            </div>
+
+            <form id="uploadForm">
+                <div class="dropzone-area">
+                    <input type="file" id="meu-input" name="banner" accept=".png, .jpg, .jpeg" required>
+                    <label for="meu-input" class="file-label">
+                        <span class="upload-icon">📁</span>
+                        <span class="main-text">Clique para selecionar o arquivo</span>
+                        <span class="sub-text">Formatos aceitos: PNG, JPG ou JPEG</span>
+                    </label>
+                </div>
+
+                <div id="file-name-preview" class="file-preview-text">Nenhum arquivo selecionado</div>
+
+                <button type="submit" class="btn-submit">
+                    <span>Escolher Banner de Evento</span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="/controllers/download.js"></script>
+    <script>
+        // Mini script apenas para mostrar o nome do arquivo selecionado de um jeito bonito na tela
+        const fileInput = document.getElementById('meu-input');
+        const filePreview = document.getElementById('file-name-preview');
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                filePreview.textContent = `Selecionado: ${e.target.files[0].name}`;
+                filePreview.style.color = '#4f46e5';
+                filePreview.style.fontWeight = '600';
+            } else {
+                filePreview.textContent = 'Nenhum arquivo selecionado';
+                filePreview.style.color = '#6b7280';
+            }
+        });
+    </script>
+</body>
+</html>

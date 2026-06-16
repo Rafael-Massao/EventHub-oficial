@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub Solutions - Login</title>
+    <link rel="stylesheet" href="loginstyle.css">
+</head>
+<body>
+
+    <main class="page-container">
+        
+        <div class="main-card">
+            
+            <section class="brand-side">
+                <div class="logo-wrapper">
+                    <img src="./img/logo.png" alt="EventHub Solutions" class="brand-logo">
+                </div>
+                <p class="brand-description">O ecossistema definitivo para gerenciar, conectar e viver grandes eventos.</p>
+            </section>
+
+            <section id="container" class="login-side">
+    <div id="blocoLogin">
+        <h1 class="login-title">Login</h1>
+        <p class="login-subtitle">Entre na sua conta ou <a href="#" onclick="alternarTelas()" class="signup-link">crie uma conta nova</a></p> 
+
+        <div class="input-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="Ex: admin@eventhub.com"> 
+        </div>
+
+        <div class="input-group">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" placeholder="Sua senha cadastrada"> 
+        </div>
+
+        <button onclick="seguranca()" class="btn-enviar">Entrar</button>
+    </div>
+
+    <div id="blocoCadastro" style="display: none;">
+        <h1 class="login-title">Nova Conta</h1>
+        <p class="login-subtitle">Preencha os dados ou <a href="#" onclick="alternarTelas()" class="signup-link">volte para o login</a></p> 
+
+        <div class="input-group">
+            <label for="cadEmail">E-mail</label>
+            <input type="email" id="cadEmail" placeholder="Ex: novo@eventhub.com"> 
+        </div>
+
+        <div class="input-group">
+            <label for="cadSenha">Senha</label>
+            <input type="password" id="cadSenha" placeholder="Escolha uma senha"> 
+        </div>
+
+            <button onclick="cadastrarUsuario()" class="btn-enviar" style="background-color: #28a745;">Cadastrar</button>
+        </div>
+        
+        <div id="cardResultado" style="margin-top: 15px; font-weight: bold;"></div>
+    </section>
+
+        </div>
+    </main>
+
+    <script src="../controllers/login.js"></script>
+</body>
+</html>
