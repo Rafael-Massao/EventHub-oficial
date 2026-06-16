@@ -1,13 +1,27 @@
-/* Reset básico e tipografia */
+/* Importando fontes modernas e elegantes idênticas às do login */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+/* Paleta de Cores Oficial do seu Projeto */
+:root {
+    --bg-main: #00494F;
+    --bg-card: #6E9699;
+    --bg-login: #F4F4F4;
+    --text-dark: #00494F;
+    --text-light: #F4F4F4;
+    --input-border: #217379;
+}
+
+/* Reset básico utilizando a fonte DM Sans */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 
+/* Fundo da página inteira usando a cor escura oficial */
 body {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    background-color: var(--bg-main);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -15,17 +29,20 @@ body {
     padding: 20px;
 }
 
-/* Container Principal do Card */
+/* Container Principal do Card (Seguindo a largura controlada do login-side) */
 .dashboard-container {
     width: 100%;
-    max-width: 520px;
+    max-width: 460px;
 }
 
+/* O card de Upload usando a cor clara idêntica ao bloco de login */
 .upload-card {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    background-color: var(--bg-login);
+    border-radius: 24px;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 /* Cabeçalho do Card */
@@ -34,48 +51,47 @@ body {
     margin-bottom: 30px;
 }
 
-.icon-bubble {
-    font-size: 2.5rem;
-    background: #f0fdf4;
-    width: 70px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    margin: 0 auto 15px auto;
-    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.1);
-}
-
+/* Título estilizado com a fonte elegante Playfair Display */
 .card-header h2 {
-    color: #1e293b;
-    font-size: 1.6rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--text-dark);
+    font-size: 32px;
     font-weight: 700;
     margin-bottom: 10px;
 }
 
 .card-header p {
-    color: #64748b;
-    font-size: 0.95rem;
+    color: var(--text-dark);
+    font-size: 14px;
     line-height: 1.5;
+    opacity: 0.85;
 }
 
-/* Customização Inteligente do Input File (Estilo Dropzone) */
+/* 🌟 FORMULÁRIO: Adicionado para garantir que os filhos fiquem alinhados verticalmente no centro */
+#uploadForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Customização da Área de Dropzone (Borda tracejada com a cor oficial do input) */
 .dropzone-area {
     position: relative;
-    border: 2px dashed #cbd5e1;
+    border: 2px dashed var(--input-border);
     border-radius: 12px;
-    background: #f8fafc;
-    transition: all 0.2s ease-in-out;
+    background-color: rgba(33, 115, 121, 0.03);
+    transition: all 0.3s ease;
     cursor: pointer;
-    text-align: center;
+    width: 100%; /* Garante largura total */
 }
 
 .dropzone-area:hover {
-    border-color: #4f46e5;
-    background: #f5f3ff;
+    border-color: var(--text-dark);
+    background-color: rgba(0, 73, 79, 0.05);
+    box-shadow: 0 0 5px rgba(0, 73, 79, 0.1);
 }
 
+/* Esconde o input padrão do HTML sem quebrar a acessibilidade */
 .dropzone-area input[type="file"] {
     position: absolute;
     top: 0;
@@ -87,64 +103,71 @@ body {
     z-index: 2;
 }
 
+/* 🌟 LABEL: Ajustado largura para 100% e text-align center para centralizar os textos internos */
 .file-label {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
     padding: 35px 20px;
     cursor: pointer;
     z-index: 1;
 }
 
 .upload-icon {
-    font-size: 2rem;
-    margin-bottom: 12px;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
 }
 
 .main-text {
-    color: #4f46e5;
-    font-weight: 600;
-    font-size: 1rem;
-    margin-bottom: 5px;
+    color: var(--text-dark);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
 }
 
 .sub-text {
-    color: #94a3b8;
-    font-size: 0.8rem;
+    color: #777;
+    font-size: 12px;
 }
 
-/* Preview do texto do arquivo */
+/* Bloco de feedback do nome do arquivo selecionado */
 .file-preview-text {
     text-align: center;
-    font-size: 0.85rem;
-    color: #64748b;
-    margin-top: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-top: 15px;
     margin-bottom: 25px;
     word-break: break-all;
-    background: #f1f5f9;
-    padding: 8px 12px;
-    border-radius: 6px;
+    background-color: rgba(0, 73, 79, 0.06);
+    padding: 10px 14px;
+    border-radius: 10px;
+    width: 100%;
 }
 
-/* Botão Enviar Bonitão */
+/* Botão Enviar adaptado seguindo o padrão (.btn-enviar) do formulário de login */
 .btn-submit {
-    width: 100%;
-    background: #4f46e5;
-    color: #ffffff;
+    background-color: var(--text-dark);
+    color: var(--text-light);
     border: none;
-    border-radius: 12px;
-    padding: 15px 20px;
-    font-size: 1rem;
-    font-weight: 600;
+    border-radius: 20px;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4);
+    align-self: center; /* Mantém o botão centralizado em relação ao card */
+    width: auto;
+    min-width: 200px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 10px rgba(0, 73, 79, 0.2);
 }
 
 .btn-submit:hover {
-    background: #4338ca;
+    background-color: #002d31;
     transform: translateY(-1px);
-    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
 }
 
 .btn-submit:active {

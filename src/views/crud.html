@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="crud.css">
+  <title>EventHub Solutions</title>
+  <link rel="icon" type="image/png" href="/Images/Logo.png">
+</head>
+<body>
+
+  <a class="voltar_inicio" href="PaginaPrincipal.html">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 12L0 6L6 0L7.4 1.45L3.85 5H16V7H3.85L7.4 10.55L6 12Z" fill="white"/>
+    </svg>
+    Voltar para eventos
+  </a>
+
+  <!-- Formulário Principal -->
+  <form id="form_evento" onsubmit="event.preventDefault();">
+    <h1>Cadastrar Novo Evento</h1>
+    <p>Preencha todos os campos obrigatórios para criar o evento</p>
+
+    <!-- Campo ID Oculto ou Visível para Atualizações/Exclusões -->
+    <label for="evento_id">ID do Evento (Usar para Atualizar/Deletar)</label>
+    <input type="number" id="evento_id" placeholder="Ex: 1">
+
+    <!-- nome_evento -->
+    <label for="nome_evento">Nome do Evento<span class="asterisco-obrigatorio">*</span></label>
+    <input type="text" id="nome_evento" placeholder="Ex: Workshop de React Avançado">
+
+    <!-- descricao -->
+    <label for="descricao">Descrição<span class="asterisco-obrigatorio">*</span></label>
+    <input type="text" id="descricao" placeholder="Descreva o evento: objetivos, público-alvo...">
+
+    <!-- Bloco de Datas -->
+    <div class="Datas">
+      <div class="campo-data">
+        <label for="data_inicio">Data de Início<span class="asterisco-obrigatorio">*</span></label>
+        <input type="date" id="data_inicio">
+      </div>
+      <div class="campo-data">
+        <label for="data_fim">Data de Término<span class="asterisco-obrigatorio">*</span></label>
+        <input type="date" id="data_fim">
+      </div>
+    </div>
+
+    <!-- Seção de Busca por CEP -->
+    <div class="campo-cep">
+      <label for="cep">Buscar endereço por CEP</label>
+      <div style="display: flex; gap: 10px;">
+        <input type="text" id="cep" placeholder="Ex: 01001000" maxlength="9">
+        <button type="button" onclick="buscarEndereco(event)">Buscar CEP</button>
+      </div>
+    </div>
+
+    <!-- Exibição do Endereço Encontrado pelo ViaCEP -->
+    <div id="resultado" style="display: none; background: #f3f4f6; padding: 10px; margin: 10px 0; border-left: 4px solid #16a34a;">
+      <p><strong>Logradouro:</strong> <span id="logradouro">-</span></p>
+      <p><strong>Bairro:</strong> <span id="bairro">-</span></p>
+      <p><strong>Cidade:</strong> <span id="cidade">-</span></p>
+    </div>
+
+    <!-- local -->
+    <label for="local">Local do Evento / Endereço Completo<span class="asterisco-obrigatorio">*</span></label>
+    <input type="text" id="local" placeholder="Ex: Av. Paulista, 1000 ou Sala Virtual Zoom">
+
+    <!-- limite_participantes -->
+    <label for="limite_participantes">Limite de Participantes<span class="asterisco-obrigatorio">*</span></label>
+    <input type="number" id="limite_participantes" placeholder="Ex: 50" min="1">
+
+    <!-- Ações do CRUD -->
+    <div class="botoes-acoes" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button type="button" onclick="SalvarEvento()" style="background-color: #16a34a; color: white;">Criar Evento</button>
+      <button type="button" onclick="AtualizarEvento()" style="background-color: #3b82f6; color: white;">Atualizar por ID</button>
+      <button type="button" onclick="DeletarEvento()" style="background-color: #ef4444; color: white;">Deletar por ID</button>
+      <button type="button" onclick="getAll()" style="background-color: #6b7280; color: white;">Listar Todos no Console</button>
+    </div>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>

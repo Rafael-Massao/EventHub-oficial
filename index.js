@@ -28,6 +28,8 @@ app.use(express.static(path.join(__dirname, 'src', 'views')));
 app.use('/controllers', express.static(path.join(__dirname, 'src', 'controllers')));
 app.use('/uploads', express.static(path.join(__dirname, 'src', 'uploads')));
 
+app.use('/img', express.static(path.join(__dirname, 'src', 'img')));
+
 // Configuração do Token de segurança antigo
 const TOKEN_VALIDO = "Bearer SENAI2026";
 

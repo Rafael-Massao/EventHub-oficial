@@ -92,3 +92,49 @@ async function seguranca() {
         card.style.color = "red";
     }
 }
+
+const GOOGLE_CLIENT_ID = "230356738315-rulo4nos47t2735c3igpj24llavta530.apps.googleusercontent.com";
+
+function gerenciarRetornoGoogle(resposta) {
+    console.log("Token JWT recebido do Google:", resposta.credential);
+    
+    document.querySelector('#resultado').style.display = 'block';
+    const statusGoogle = document.querySelector('#status-google');
+    statusGoogle.innerText = "Autenticação com Google realizada com sucesso!";
+    statusGoogle.style.color = "green";
+}
+
+window.onload = function () {
+    // Cria dinamicamente o botão se ele não existir no HTML
+    let buttonDiv = document.getElementById("buttonDiv");
+    if (!buttonDiv) {
+        buttonDiv = document.createElement("div");
+        buttonDiv.id = "buttonDiv";
+        document.body.appendChild(buttonDiv);
+    }
+
+    // Cria dinamicamente a área de resultado se ela não existir no HTML
+    let resultadoDiv = document.getElementById("resultado");
+    if (!resultadoDiv) {
+        resultadoDiv = document.createElement("div");
+        resultadoDiv.id = "resultado";
+        resultadoDiv.style.display = "none";
+
+        const statusP = document.createElement("p");
+        statusP.id = "status-google";
+        
+        resultadoDiv.appendChild(statusP);
+        document.body.appendChild(resultadoDiv);
+    }
+
+   
+    google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: gerenciarRetornoGoogle 
+    });
+
+    google.accounts.id.renderButton(
+        document.getElementById("buttonDiv"),
+        { theme: "outline", size: "large" }  
+    );
+};
